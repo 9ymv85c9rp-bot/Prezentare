@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bucătăria C++ – Rețete de subprograme</title>
+<meta name="claude:search" content="Joc didactic în română despre subprograme în C++: funcții, proceduri, parametri formali și actuali, transmitere prin valoare și prin referință, subprogram ca parametru. Are lecții cu exemple din viața reală, test cu 12 întrebări, corectare și raport final. Seamănă cu un profesor virtual și un quiz de informatică.">
+<style>
+:root{--bg:#fff8f0;--fg:#2b2118;--card:#fff;--mut:#7a6a5c;--pri:#e8590c;--priT:#fff;--ok:#2f9e44;--okB:#ebfbee;--warn:#e67700;--warnB:#fff4e0;--bad:#d6336c;--badB:#fff0f6;--line:#ecdccb;--code:#2b2118;--codeT:#ffe8cc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1b1511;--fg:#f4e9de;--card:#261e18;--mut:#b8a898;--pri:#ff922b;--priT:#1b1511;--ok:#69db7c;--okB:#18301d;--warn:#ffc078;--warnB:#33260f;--bad:#faa2c1;--badB:#3a1626;--line:#40332a;--code:#120d0a;--codeT:#ffe8cc}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1b1511;--fg:#f4e9de;--card:#261e18;--mut:#b8a898;--pri:#ff922b;--priT:#1b1511;--ok:#69db7c;--okB:#18301d;--warn:#ffc078;--warnB:#33260f;--bad:#faa2c1;--badB:#3a1626;--line:#40332a;--code:#120d0a;--codeT:#ffe8cc}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:14px 14px 40px}
+h1{margin:4px 0 0;font-size:1.5rem}.sub{color:var(--mut);margin:0 0 10px}
+.pg{height:10px;background:var(--line);border-radius:9px;overflow:hidden}#bar{height:100%;width:0;background:var(--pri);transition:width .3s}
+#plab{font-size:.8rem;color:var(--mut);margin:3px 0 8px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+nav button{padding:9px 2px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;font:600 .82rem system-ui;cursor:pointer}
+nav button.on{background:var(--pri);color:var(--priT);border-color:var(--pri)}nav button:disabled{opacity:.4;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.card h2{margin:.2em 0 .5em;font-size:1.25rem}.ic{font-size:2rem}
+mark{background:var(--warnB);color:var(--fg);padding:0 3px;border-radius:4px;font-weight:600;border-bottom:2px solid var(--pri)}
+pre{background:var(--code);color:var(--codeT);padding:12px;border-radius:10px;overflow-x:auto;font-size:.82rem;line-height:1.45;margin:10px 0}
+.rec{background:var(--warnB);padding:10px;border-radius:10px;margin:8px 0 0}
+.row{display:flex;gap:8px;justify-content:space-between;margin-top:10px}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:10px}
+.dot{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--fg);font-weight:700;cursor:pointer}.dot.seen{border-color:var(--ok)}.dot.on{background:var(--pri);color:var(--priT);border-color:var(--pri)}
+button.pri,button.sec{padding:11px 16px;border-radius:12px;font:600 1rem system-ui;cursor:pointer;border:2px solid var(--pri)}
+button.pri{background:var(--pri);color:var(--priT)}button.sec{background:transparent;color:var(--fg)}button:disabled{opacity:.45}
+.opt{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--fg);font:inherit;cursor:pointer}
+.opt.sel{border-color:var(--pri);background:var(--warnB)}.opt.good{border-color:var(--ok);background:var(--okB)}.opt.bad{border-color:var(--bad);background:var(--badB)}
+textarea{width:100%;min-height:80px;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--fg);font:inherit}
+.fb{border-radius:12px;padding:12px;margin:10px 0;border-left:6px solid}.fb.g{background:var(--okB);border-color:var(--ok)}.fb.p{background:var(--warnB);border-color:var(--warn)}.fb.b{background:var(--badB);border-color:var(--bad)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;background:var(--warnB);color:var(--fg);padding:2px 9px;border-radius:9px;margin-bottom:6px}
+.re{background:var(--warnB);border-radius:10px;padding:9px;margin:8px 0}
+.big{font-size:2.6rem;font-weight:800;color:var(--pri);line-height:1}
+.st{display:flex;gap:8px;margin:10px 0}.st div{flex:1;text-align:center;border-radius:12px;padding:8px}
+ul,ol{padding-left:1.2em}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>🍳 Bucătăria C++</h1>
+<p class="sub">Rețete de subprograme – învață, joacă-te, verifică!</p>
+<div class="pg"><div id="bar"></div></div><div id="plab"></div>
+<nav>
+<button data-v="learn" onclick="go('learn')">📖 Învață</button>
+<button data-v="test" onclick="go('test')">🎯 Testează-te</button>
+<button data-v="check" onclick="go('check')">🔍 Verifică</button>
+<button data-v="res" onclick="go('res')">🏆 Rezultate</button>
+</nav>
+<div id="app"></div>
+</div>
+<script>
+const AF=['Adevărat','Fals'];
+const T=[
+{n:'Funcții și proceduri',l:0,s:'Funcția îți dă un rezultat înapoi (return), procedura doar face ceva. În C++ procedura este o funcție void.',e:'Aparatul de cafea (funcție) îți dă cafeaua; soneria (procedură) doar sună.'},
+{n:'Parametri formali și actuali',l:1,s:'Formali = locurile goale din antet. Actuali = valorile reale puse la apel. Se potrivesc unul câte unul, în ordine.',e:'Formularul are „Nume, Vârstă”; tu scrii „Ana, 17”. Ana ajunge la Nume, 17 la Vârstă.'},
+{n:'Transmiterea prin valoare',l:2,s:'Funcția primește o COPIE. Dacă o strici, originalul rămâne intact.',e:'Dai o fotocopie după buletin: dacă o mâzgălești, buletinul tău e în siguranță.'},
+{n:'Transmiterea prin referință (&)',l:3,s:'Cu & funcția lucrează chiar pe variabila ta, deci schimbarea se vede și în afară. De aceea la apel trebuie să existe o variabilă.',e:'Trimiți linkul de editare al unui document: orice modifică colegul apare și la tine.'},
+{n:'Subprogram ca parametru',l:4,s:'Poți da unei funcții, ca parametru, numele altei funcții cu antet potrivit, ca să știe ce regulă să aplice.',e:'Casierul primește cuponul ales de client: regula se schimbă, casa rămâne aceeași.'}
+];
+const L=[
+{i:'🍳',h:'Funcția = o rețetă',t:`<p>Un <mark>subprogram</mark> este o bucată de cod cu nume, scrisă o dată și folosită de câte ori vrei – ca o <b>rețetă</b> dintr-o carte.</p><p><b>Funcția</b> primește ingrediente și îți dă un rezultat: aparatul de cafea primește apă și boabe și <mark>returnează</mark> cafeaua.</p><p><b>Procedura</b> doar face o acțiune și nu dă nimic înapoi, ca soneria sau alarma. În C++ nu are cuvânt special: este o funcție de tip <mark>void</mark> („fără rezultat”).</p>`,c:`int dublu(int x){ return x * 2; }      // funcție: returnează\nvoid salut(string nume){               // procedură: doar acționează\n  cout << "Salut, " << nume;\n}`,r:'Funcție = returnează cu return. Procedură = void, nu returnează nimic.'},
+{i:'📝',h:'Parametri formali și actuali',t:`<p><mark>Parametrii formali</mark> sunt „locurile goale” din formular (Nume: ____). Ei sunt scriși în <b>antetul</b> funcției.</p><p><mark>Parametrii actuali</mark> sunt ce scrii efectiv când <b>apelezi</b> funcția.</p><p>Corespondența se face după <mark>poziție</mark>, ca la comanda de pizza: primul lucru spus ajunge pe prima linie a bonului, al doilea pe a doua.</p>`,c:`void comanda(int bucati, string gust){   // bucati, gust = FORMALI\n  cout << bucati << " pizza " << gust;\n}\ncomanda(2, "salam");   // 2 și "salam" = ACTUALI\n// 2 -> bucati, "salam" -> gust (după poziție)`,r:'Formali = în antet. Actuali = la apel. Se potrivesc după poziție.'},
+{i:'📄',h:'Prin valoare = fotocopia',t:`<p>La transmiterea <mark>prin valoare</mark> funcția primește o <b>copie</b>, ca atunci când dai cuiva o fotocopie după un document. Poate scrie pe ea cât vrea: originalul tău rămâne neschimbat.</p><p>Fiindcă primește doar o valoare, drept parametru actual poți pune orice <mark>expresie</mark>: o constantă, o variabilă sau un calcul, ca <code>2+3</code>.</p>`,c:`void adauga(int x){ x = x + 10; }\nint main(){\n  int n = 5;\n  adauga(n);\n  cout << n;     // 5 – n a rămas neschimbat\n  adauga(2 + 3); // corect: expresia e doar o valoare\n}`,r:'Prin valoare = copie. Modificările nu ies din funcție.'},
+{i:'🔗',h:'Prin referință (&) = linkul',t:`<p>Dacă pui <mark>&</mark> în fața parametrului, nu mai primești o copie, ci <b>originalul</b>, ca linkul de editare al unui document online. Ce modifici în funcție se vede și în afara ei.</p><p>Fiindcă se modifică o variabilă reală, drept parametru actual pot fi folosite <mark>doar variabile</mark>, nu constante. Așa poate o funcție să „returneze” și mai multe valori, nu doar una prin nume.</p>`,c:`void adauga(int &x){ x = x + 10; }\nint n = 5;\nadauga(n);   // n devine 15\n// adauga(7); -> EROARE: 7 nu se poate modifica\n\nvoid minmax(int a, int b, int &mn, int &mx){\n  mn = min(a, b); mx = max(a, b);\n}`,r:'& = lucrezi pe original. La apel pui doar variabile.'},
+{i:'🎛️',h:'Subprogram ca parametru',t:`<p>Uneori vrei să spui funcției <b>ce regulă</b> să aplice. La magazin, casa e aceeași, dar cuponul de reducere diferă.</p><p>În C++ poți da ca parametru <mark>numele unei funcții</mark> al cărei antet <b>se potrivește</b> cu cel cerut în lista parametrilor formali (același tip returnat și aceiași parametri).</p>`,c:`int reducere10(int pret){ return pret * 9 / 10; }\nint reducere50(int pret){ return pret / 2; }\n\nvoid afiseaza(int pret, int (*regula)(int)){\n  cout << regula(pret);\n}\nafiseaza(200, reducere10); // 180\nafiseaza(200, reducere50); // 100`,r:'Ca parametru poți da numele unei funcții cu antet compatibil.'}
+];
+const Q=[
+{lv:0,t:'c',tp:0,q:'Care dintre funcțiile de mai jos este o „procedură” (nu returnează nicio valoare)?',o:['int dublu(int x)','void afiseaza(int x)','double medie(int a, int b)','bool estePar(int n)'],a:1,x:'void înseamnă „fără rezultat”, deci funcția doar execută o acțiune.'},
+{lv:0,t:'c',tp:0,q:'Adevărat sau fals: o funcție de tip int își transmite rezultatul prin instrucțiunea return.',o:AF,a:0,x:'return trimite valoarea calculată înapoi, acolo unde a fost apelată funcția.'},
+{lv:0,t:'s',tp:1,q:'Completează: parametrii scriși în antetul funcției (int a, int b) se numesc parametri ______.',k:[{re:/formal/,ok:'ai găsit termenul corect',miss:'termenul „formali”'}],show:'formali',x:'Cei din antet sunt „locurile goale” (formali); cei de la apel sunt actuali.'},
+{lv:1,t:'c',tp:1,q:'Cum se face corespondența dintre parametrul actual și cel formal?',o:['După nume','După poziția din cele două liste','După tipul funcției','Aleatoriu'],a:1,x:'Primul actual merge pe primul formal, al doilea pe al doilea și tot așa.'},
+{lv:1,t:'c',tp:1,q:'Pentru void comanda(int bucati, double pret), care apel este corect?',o:['comanda(2, 15.5)','comanda(15.5)','comanda(2, 15.5, 3)','comanda()'],a:0,x:'Apelul are exact tot atâția parametri actuali câți formali, în aceeași ordine.'},
+{lv:1,t:'c',tp:2,q:'Adevărat sau fals: la transmiterea prin valoare, drept parametru actual poate fi folosită o expresie, de exemplu 2 + 3.',o:AF,a:0,x:'Parametrul-valoare primește o copie, deci contează doar valoarea expresiei.'},
+{lv:2,t:'c',tp:2,code:`void adauga(int x){ x = x + 10; }\nint main(){\n  int n = 5;\n  adauga(n);\n  cout << n;\n}`,q:'Ce se afișează pe ecran?',o:['5','15','10','Eroare'],a:0,x:'x este doar o copie a lui n, deci n rămâne 5.'},
+{lv:2,t:'c',tp:3,code:`void adauga(int &x){ x = x + 10; }\nint main(){\n  int n = 5;\n  adauga(n);\n  cout << n;\n}`,q:'Ce se afișează pe ecran?',o:['5','15','10','Eroare'],a:1,x:'Din cauza lui &, x este chiar n, deci n devine 15.'},
+{lv:2,t:'s',tp:3,q:'Ce simbol se scrie în fața numelui unui parametru ca să fie transmis prin referință?',k:[{re:/&|ampersand|si comercial/,ok:'ai ales simbolul corect',miss:'simbolul &'}],show:'& (ampersand)',x:'Simbolul & arată că parametrul este chiar variabila originală.'},
+{lv:3,t:'c',tp:3,q:'Pentru void dubleaza(int &x), care apel este GREȘIT?',o:['dubleaza(n)','dubleaza(5)','dubleaza(v[2])','dubleaza(k)'],a:1,x:'Parametrul-variabilă modifică originalul, deci trebuie o variabilă. 5 nu poate fi modificat.'},
+{lv:3,t:'c',tp:4,q:'Funcția afiseaza(int pret, int (*regula)(int)) are un parametru de tip subprogram. Ce poți da drept parametru actual pentru regula?',o:['Orice număr întreg','Numele unei funcții cu antet compatibil, ex. reducere10','Orice variabilă globală','Cuvântul void'],a:1,x:'Se poate folosi doar numele unei funcții al cărei antet se potrivește cu cel cerut.'},
+{lv:3,t:'o',tp:3,q:'Explică, cu cuvintele tale, diferența dintre transmiterea prin valoare și cea prin referință.',k:[{re:/copi|duplic|fotocop/,ok:'ai spus corect că la valoare funcția lucrează pe o copie',miss:'la valoare funcția lucrează pe o COPIE'},{re:/original|exterior|afara|schimb|modific|link|chiar variabila/,ok:'ai menționat că referința permite schimbarea variabilei originale',miss:'la referință modificarea se vede și în afara funcției (se schimbă variabila originală)'}],show:'La valoare se lucrează pe o copie (originalul nu se schimbă); la referință (&) se lucrează pe variabila originală, iar modificarea se vede și în afara funcției.',x:'Ține minte: valoare = fotocopie, referință = link către original.'}
+];
+const LV=['Ușor','Mediu','Dificil','Provocare'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const fmt=n=>String(n).replace('.',',');
+let S={v:'learn',p:0,seen:[true,false,false,false,false],qi:0,started:false,done:false,A:[],pick:null,val:'',ans:false,fb:''};
+const allSeen=()=>S.seen.every(Boolean);
+function go(v){S.v=v;render();window.scrollTo(0,0)}
+function lp(i){S.p=i;S.seen[i]=true;render();window.scrollTo(0,0)}
+function rl(i){S.p=i;S.seen[i]=true;go('learn')}
+function setTop(){
+ document.querySelectorAll('nav button').forEach(b=>{const v=b.dataset.v;
+  b.disabled=(v=='learn'&&S.started&&!S.done)||((v=='check'||v=='res')&&!S.done);
+  b.title=b.disabled?(v=='learn'?'Explicațiile sunt ascunse în timpul testului':'Disponibil după test'):'';
+  b.classList.toggle('on',S.v==v)});
+ let a,b,l;
+ if(S.v=='learn'){a=S.seen.filter(Boolean).length;b=5;l='Lecții parcurse'}else{a=S.A.length;b=Q.length;l='Întrebări rezolvate'}
+ $('#bar').style.width=(100*a/b)+'%';$('#plab').textContent=l+': '+a+' din '+b;
+}
+function render(){setTop();$('#app').innerHTML=({learn:rLearn,test:rTest,check:rCheck,res:rRes})[S.v]()}
+function rLearn(){
+ const l=L[S.p];
+ return `<div class="dots">${L.map((x,i)=>`<button class="dot ${i==S.p?'on':''} ${S.seen[i]?'seen':''}" onclick="lp(${i})">${i+1}</button>`).join('')}</div>
+ <div class="card"><div class="ic">${l.i}</div><h2>${S.p+1}. ${l.h}</h2>${l.t}<pre><code>${esc(l.c)}</code></pre><p class="rec"><b>Pe scurt:</b> ${l.r}</p></div>
+ <div class="row"><button class="sec" ${S.p==0?'disabled':''} onclick="lp(${S.p-1})">← Înapoi</button>
+ ${S.p<4?`<button class="pri" onclick="lp(${S.p+1})">Înainte →</button>`:`<button class="pri" onclick="go('test')">Am înțeles – la test! 🎯</button>`}</div>`;
+}
+function rTest(){
+ if(S.done)return `<div class="card"><h2>Testul este încheiat 🎉</h2><p>Vezi ce ai de corectat în secțiunea Verifică.</p><button class="pri" onclick="go('check')">Vezi verificarea</button></div>`;
+ if(!allSeen())return `<div class="card"><div class="ic">🔒</div><h2>Mai întâi lecțiile</h2><p>Testul începe numai după ce parcurgi toate cele 5 lecții (bulinele cu margine verde).</p><button class="pri" onclick="go('learn')">Mergi la lecții</button></div>`;
+ if(!S.started)return `<div class="card"><div class="ic">🎯</div><h2>Ce ai reținut?</h2><p>Sunt ${Q.length} întrebări, de la ușor la greu, una câte una. În timpul testului explicațiile din lecții sunt ascunse, iar răspunsul corect apare abia după ce răspunzi.</p><button class="pri" onclick="S.started=true;render()">Începe testul</button></div>`;
+ const q=Q[S.qi];let body='';
+ if(q.t=='c'){body=q.o.map((o,i)=>{const c=S.ans?(i==q.a?'good':(i==S.pick?'bad':'')):(i==S.pick?'sel':'');return `<button class="opt ${c}" ${S.ans?'disabled':''} onclick="pk(${i})">${esc(o)}</button>`}).join('')}
+ else body=`<textarea ${S.ans?'disabled':''} oninput="S.val=this.value" placeholder="Scrie răspunsul tău aici...">${esc(S.val)}</textarea>`;
+ return `<div class="card"><span class="tag">Întrebarea ${S.qi+1} din ${Q.length} · ${LV[q.lv]}</span><p><b>${q.q}</b></p>${q.code?`<pre><code>${esc(q.code)}</code></pre>`:''}${body}
+ ${S.ans?S.fb+`<button class="pri" onclick="nx()">${S.qi<Q.length-1?'Următoarea →':'Vezi verificarea →'}</button>`:`<button class="pri" onclick="sub()">Trimite răspunsul</button>`}</div>`;
+}
+function pk(i){if(S.ans)return;S.pick=i;render()}
+function sub(){
+ const q=Q[S.qi];let s,u,miss=[],hits=[];
+ if(q.t=='c'){if(S.pick==null)return;u=q.o[S.pick];s=S.pick==q.a?1:0}
+ else{u=S.val.trim();if(!u)return;const n=norm(u);hits=q.k.filter(k=>k.re.test(n));miss=q.k.filter(k=>!k.re.test(n)).map(k=>k.miss);s=hits.length==q.k.length?1:hits.length?.5:0}
+ const show=q.show||q.o[q.a];S.A[S.qi]={s,u,miss};S.ans=true;
+ S.fb=s==1?`<div class="fb g">✅ <b>Corect!</b> ${q.x}</div>`
+ :s==.5?`<div class="fb p">🟡 <b>Aproape!</b> Partea corectă: ${hits.map(h=>h.ok).join('; ')}.<br>Informația care lipsește: ${miss.join('; ')}.<br><br>Răspuns complet: ${show}</div>`
+ :`<div class="fb b">💛 <b>Nu-i nimic, hai să vedem de ce.</b> ${q.x}<br><br>Răspunsul corect: <b>${esc(show)}</b></div>`;
+ render();
+}
+function nx(){
+ if(S.qi<Q.length-1){S.qi++;S.pick=null;S.val='';S.ans=false;S.fb='';render();window.scrollTo(0,0)}
+ else{S.done=true;go('check')}
+}
+function rCheck(){
+ const bad=S.A.map((a,i)=>[a,i]).filter(([a])=>a.s<1);
+ if(!bad.length)return `<div class="card"><div class="ic">🌟</div><h2>Nicio greșeală!</h2><p>Ai răspuns corect la tot. Vezi raportul final.</p><button class="pri" onclick="go('res')">Rezultate</button></div>`;
+ return `<div class="card"><h2>Hai să vedem ce nu ai reținut!</h2><p>Mai jos găsești fiecare răspuns de corectat, cu explicația reluată mai simplu și un exemplu în plus.</p></div>`+
+ bad.map(([a,i])=>{const q=Q[i],t=T[q.tp];return `<div class="card"><span class="tag">Întrebarea ${i+1} · ${a.s?'parțial corect':'greșit'}</span><p><b>${q.q}</b></p>${q.code?`<pre><code>${esc(q.code)}</code></pre>`:''}
+ <p>Răspunsul tău: <i>${esc(a.u)}</i></p><p>✔ Corect: <b>${esc(q.show||q.o[q.a])}</b></p>
+ ${a.miss.length?`<p>Informație omisă: ${a.miss.join('; ')}.</p>`:''}
+ <div class="re"><b>Încă o dată, mai simplu (${t.n}):</b><br>${t.s}</div><div class="re"><b>Exemplu în plus:</b><br>${t.e}</div>
+ <button class="sec" onclick="rl(${t.l})" ${S.done?'':'disabled'}>📖 Recitește lecția ${t.l+1}</button></div>`}).join('')+
+ `<button class="pri" onclick="go('res')">Vezi rezultatele →</button>`;
+}
+function rRes(){
+ const tot=S.A.reduce((x,a)=>x+a.s,0),pct=Math.round(100*tot/Q.length);
+ const c=S.A.filter(a=>a.s==1).length,p=S.A.filter(a=>a.s==.5).length,w=S.A.filter(a=>a.s==0).length;
+ const good=[],weak=[];
+ T.forEach((t,ti)=>{const sc=Q.map((q,i)=>q.tp==ti?S.A[i].s:null).filter(x=>x!==null);if(!sc.length)return;(sc.every(x=>x==1)?good:weak).push(t)});
+ const errs=S.A.map((a,i)=>a.s<1?`Întrebarea ${i+1} – ${T[Q[i].tp].n}`:null).filter(Boolean);
+ const rec=pct>=85?'Foarte bine! Ești gata să explici subprogramele și altcuiva.':pct>=60?'Ești pe drum bun. Mai exersează părțile marcate mai jos.':'Nu te descuraja: recitește lecțiile marcate și refă testul, a doua oară merge mult mai bine.';
+ const plan=weak.length?weak.map(t=>`Recitește lecția „${t.n}” și rescrie exemplul din memorie.`).concat(['Refă testul și compară scorul.']):['Scrie o funcție proprie cu parametru prin referință (de ex. schimbă două numere între ele).','Explică unui coleg diferența dintre valoare și referință.'];
+ return `<div class="card" style="text-align:center"><div class="big">${fmt(tot)} / ${Q.length}</div><p><b>${pct}%</b> răspunsuri corecte</p><p style="font-size:.85rem;color:var(--mut)">Punctaj: 1 p corect · 0,5 p parțial corect · 0 p greșit</p>
+ <div class="st"><div style="background:var(--okB)">✅<br><b>${c}</b><br>corecte</div><div style="background:var(--warnB)">🟡<br><b>${p}</b><br>parțiale</div><div style="background:var(--badB)">❌<br><b>${w}</b><br>greșite</div></div></div>
+ <div class="card"><h2>Noțiuni înțelese bine</h2>${good.length?`<ul>${good.map(t=>`<li>${t.n}</li>`).join('')}</ul>`:'<p>Încă niciuna complet – dar ai început!</p>'}
+ <h2>Noțiuni cu dificultăți</h2>${weak.length?`<ul>${weak.map(t=>`<li>${t.n}</li>`).join('')}</ul>`:'<p>Nicio dificultate. Bravo! 🎉</p>'}
+ <h2>Greșeli de corectat</h2>${errs.length?`<ul>${errs.map(e=>`<li>${e}</li>`).join('')}</ul>`:'<p>Nimic de corectat.</p>'}</div>
+ <div class="card"><h2>Recomandări</h2><p>${rec}</p><h2>Plan scurt de recapitulare</h2><ol>${plan.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+ <div class="row"><button class="sec" onclick="go('learn')">📖 Lecții</button><button class="pri" onclick="reset()">🔁 Refă testul</button></div>`;
+}
+function reset(){S.A=[];S.qi=0;S.started=false;S.done=false;S.pick=null;S.val='';S.ans=false;S.fb='';go('test')}
+render();
+</script>
+</body>
+</html>
